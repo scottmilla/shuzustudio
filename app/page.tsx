@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AstralSky from "@/components/three/AstralSky";
 import Hero from "@/components/ui/Hero";
 import PieceShowcase from "@/components/furniture/PieceShowcase";
@@ -21,7 +22,10 @@ export default function Home() {
       </section>
 
       <footer className="px-4 pt-10 pb-14 text-center text-sm tracking-[0.2em] text-cream/50 uppercase">
-        Studio Shuzu · made in the workshop
+        <Link href="/contact" className="mb-5 inline-block text-cream/80 underline-offset-8 hover:underline">
+          Contact
+        </Link>
+        <p>Studio Shuzu · made in the workshop</p>
       </footer>
     </main>
   );

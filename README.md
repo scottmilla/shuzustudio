@@ -32,3 +32,7 @@ npm run dev     # http://localhost:3000
    - **Model it in code**: add a component to `components/three/models/` and register it in `models/index.tsx`.
 
 The current photos of the yaki sugi side table are stills from the turnaround video. Swap them for real photos when you have them.
+
+## Contact form
+
+`/contact` emails you through your own Gmail, from the server. Set `GMAIL_USER` and `GMAIL_APP_PASSWORD` in `.env.local`, and the same two on Vercel (see `.env.example`). The app password needs 2-Step Verification: https://myaccount.google.com/apppasswords. Without it the form tells visitors the message couldn't be sent.

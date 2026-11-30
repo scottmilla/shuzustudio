@@ -12,7 +12,10 @@ export default function SiteHeader({ tone = "light" }: { tone?: "light" | "dark"
         <Link href="/#work" className="opacity-85 transition-opacity hover:opacity-100">
           Work
         </Link>
-        <span className="opacity-50" title="The shop is coming">
+        <Link href="/contact" className="opacity-85 transition-opacity hover:opacity-100">
+          Contact
+        </Link>
+        <span className="hidden opacity-50 sm:inline" title="The shop is coming">
           Shop soon
         </span>
       </nav>
