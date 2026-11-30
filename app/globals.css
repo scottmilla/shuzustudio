@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/*
+  Studio Shuzu: the same anthroposophical palette as our other apps.
+  Colours come from the Goetheanum's coloured windows and are laid on as lasur glazes:
+  thin translucent washes over one another, each letting the one beneath glow through.
+  Forms avoid hard right angles; corners are soft and slightly uneven, as if shaped by hand.
+*/
+@theme {
+  --font-display: var(--font-antropos), var(--font-sophia), sans-serif;
+  --font-body: var(--font-sophia), Georgia, serif;
+
+  --color-ink: #2a1f17;
+  --color-cream: #fbf3e4;
+  --color-paper: #f4e9d4;
+  --color-char: #15110e;
+  --color-ember: #c8743a;
+  --color-night: #0d0a20;
+
+  --color-lasur-violet: #7f6ee0;
+  --color-lasur-blue: #6aa8ff;
+  --color-lasur-teal: #6fd6b4;
+  --color-lasur-gold: #ffe27a;
+  --color-lasur-amber: #ffb15c;
+  --color-lasur-rose: #ff7a8a;
+
+  --radius-organic: 2.2rem 1.3rem 2.6rem 1.6rem / 1.8rem 2.4rem 1.4rem 2.2rem;
+}
+
+html {
+  background: var(--color-night);
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  color: var(--color-cream);
+  /* no background here: the fixed astral sky sits behind the page content and would be covered */
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-lasur-gold); color: var(--color-ink); }
+
+/* a soft, hand-shaped corner */
+@utility rounded-organic {
+  border-radius: var(--radius-organic);
+}
+
+/* layered lasur washes on paper, for the light pages */
+@utility lasur-paper {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(60% 45% at 12% 8%, #ffe27a55, transparent 70%),
+    radial-gradient(50% 40% at 88% 18%, #ff7a8a33, transparent 70%),
+    radial-gradient(70% 50% at 70% 85%, #6aa8ff2e, transparent 70%),
+    radial-gradient(55% 45% at 10% 90%, #7f6ee02a, transparent 70%);
+  background-attachment: fixed;
+}
+
+/* the text glow used over the night sky */
+@utility text-glow {
+  text-shadow: 0 0 24px #ffe27a40, 0 2px 18px #0d0a2099;
+}
+
+@keyframes drift-down {
+  0%, 100% { transform: translateY(0); opacity: .55; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+@utility animate-drift {
+  animation: drift-down 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-drift { animation: none; }
+}
