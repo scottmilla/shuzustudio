@@ -14,8 +14,13 @@ const sophia = localFont({
   variable: "--font-sophia",
 });
 
+// Link previews need a full address. Vercel provides the production domain at build time, and that
+// follows a custom domain if one is added; SITE_URL overrides it.
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = process.env.SITE_URL || (vercelDomain ? `https://${vercelDomain}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Studio Shuzu", template: "%s · Studio Shuzu" },
   description:
     "Solid wood furniture crafted by hand. Combining Japanese joinery and hand tool methods with western, Anthroposophical design. Located on the eastern shore of Maryland.",
