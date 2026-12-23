@@ -323,3 +323,65 @@ export function cedarTexture(seed: number, vertical = false) {
 export function cherryTexture(seed: number, vertical = false) {
   return toTexture(`cherry-${seed}-${vertical}`, () => paintCherry(seed), vertical);
 }
+
+/**
+ * A flat-sawn, open-grained board like oak. The rings are cut from a real shape: distance from the
+ * tree's heart plus some long, lazy noise. Where the surface runs flat to the rings (the middle) they
+ * open into broad dark islands; toward the sides they close up into straight lines.
+ * `heart` is where that middle falls across the board, 0 to 1. Grain runs along U.
+ */
+function paintFlatSawn(seed: number, heart: number) {
+  const W = 768;
+  const H = 640;
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const r = rng(seed);
+  const N = 64;
+  const grid = Array.from({ length: N * N }, () => r());
+  const noise = (x: number, y: number) => {
+    const [i, j] = [Math.floor(x), Math.floor(y)];
+    const s = (t: number) => t * t * (3 - 2 * t);
+    const [u, v] = [s(x - i), s(y - j)];
+    const at = (a: number, b: number) => grid[(b % N) * N + (a % N)];
+    const top = at(i, j) * (1 - u) + at(i + 1, j) * u;
+    const low = at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u;
+    return top * (1 - v) + low * v;
+  };
+
+  const img = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    const v = y / H;
+    // neighbouring fibres are cut at slightly different places, which frays the ends of each figure
+    const fray = (noise(5, v * 150) - 0.5) * 0.09 + (r() - 0.5) * 0.02;
+    const d = v - heart;
+    const calm = Math.min(1, Math.abs(d) * 3.2); // the sides run straighter than the middle
+    for (let x = 0; x < W; x++) {
+      const u = x / W + fray;
+      const depth = d * d * 24 + noise(u * 4.4 + 3, v * 7 + 2) * (1.5 - calm) + noise(u * 9 + 20, v * 26 + 7) * 0.2;
+      const ring = depth - Math.floor(depth);
+      // each year starts abruptly with dark, porous wood and fades into pale, dense wood
+      const dark = Math.min(1, ring / 0.06) * Math.min(1, Math.max(0, (0.46 - ring) / 0.14));
+      const fibre = noise(u * 14, v * 300 + 11) - 0.5;
+      const k = Math.min(1, dark * (0.62 + fibre * 0.5) + Math.max(0, fibre) * 0.3);
+      const p = (y * W + x) * 4;
+      img.data[p] = 190 - 76 * k + fibre * 16;
+      img.data[p + 1] = 124 - 62 * k + fibre * 15;
+      img.data[p + 2] = 78 - 42 * k + fibre * 12;
+      img.data[p + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+
+  // open pores: short dark dashes along the grain
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = `rgba(70,38,20,${0.1 + r() * 0.22})`;
+    g.fillRect(r() * W, r() * H, 5 + r() * 18, 1);
+  }
+  return c;
+}
+
+export function flatSawnTexture(seed: number, heart = 0.5) {
+  return toTexture(`flatsawn-${seed}-${heart}`, () => paintFlatSawn(seed, heart), false);
+}

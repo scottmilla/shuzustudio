@@ -17,7 +17,8 @@ export type PieceModel =
         | "walnut-lift-top-coffee-table"
         | "walnut-yaki-sugi-couch-side-tables"
         | "cedar-yaki-sugi-tv-stand"
-        | "cherry-esherick-poster-frame";
+        | "cherry-esherick-poster-frame"
+        | "travel-tray";
     }
   /** a scanned/exported model in /public, e.g. /furniture/<slug>/model.glb */
   | {
@@ -33,6 +34,7 @@ export type Piece = {
   name: string;
   type: string;
   year: number;
+  /** leave empty when unknown */
   woods: string[];
   /** leave out when there's nothing to say about the finish */
   finish?: string;
@@ -149,6 +151,21 @@ export const pieces: Piece[] = [
     photos: [
       phone("cedar-yaki-sugi-tv-stand", 1, "The long live-edge cedar slab under a television, charred black with golden edges"),
       phone("cedar-yaki-sugi-tv-stand", 2, "From the end, the steel trapezoid legs and the wandering live edge"),
+    ],
+    status: "portfolio",
+  },
+  {
+    slug: "travel-tray",
+    name: "Travel Tray",
+    type: "Tray",
+    year: 2026,
+    woods: ["Red oak", "Walnut", "Poplar"],
+    summary: "A travel tray with raised edges and two rough-hewn handles, pinned together with wooden dowels.",
+    model: { kind: "procedural", id: "travel-tray" },
+    photos: [
+      photo("travel-tray", 1, "The travel tray on a table, pale strips along its long edges and a dark handle at each end", 1080, 810),
+      photo("travel-tray", 2, "One of the dark, rough-hewn handles, with a dowel end showing in its outer face", 1080, 930),
+      photo("travel-tray", 3, "Along the front edge, the pale strip pinned with two dowels", 1080, 1200),
     ],
     status: "portfolio",
   },

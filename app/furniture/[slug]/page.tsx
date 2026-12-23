@@ -37,10 +37,10 @@ async function PieceDetail({ params }: { params: Promise<{ slug: string }> }) {
   if (!piece) notFound();
 
   const facts: [string, string][] = [
-    ["Wood", piece.woods.join(", ")],
     ["Made", String(piece.year)],
   ];
-  if (piece.finish) facts.splice(1, 0, ["Finish", piece.finish]);
+  if (piece.finish) facts.unshift(["Finish", piece.finish]);
+  if (piece.woods.length) facts.unshift(["Wood", piece.woods.join(", ")]);
   if (piece.dimensions) {
     const { width, depth, height } = piece.dimensions;
     facts.push(["Size", `${width}″ W × ${depth}″ D × ${height}″ H`]);

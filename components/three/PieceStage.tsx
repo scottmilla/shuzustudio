@@ -48,13 +48,14 @@ const CAMERA = [1.05, 0.55, 1.35] as const;
 const REFERENCE_SPAN = 0.68;
 
 /** pull the camera back for long pieces, and on tall, narrow screens so the whole piece fits across */
-function FitCamera({ span }: { span: number }) {
+function FitCamera({ frame }: { frame: Frame }) {
   const camera = useThree((s) => s.camera);
   const aspect = useThree((s) => s.size.width / s.size.height);
   useEffect(() => {
-    const k = Math.max(1, (0.8 * span) / REFERENCE_SPAN) * Math.max(1, 1.25 / aspect);
-    camera.position.set(CAMERA[0] * k, CAMERA[1] * k, CAMERA[2] * k);
-  }, [aspect, camera, span]);
+    const [x, y, z] = frame.view ?? CAMERA;
+    const k = (frame.view ? 1 : Math.max(1, (0.8 * frame.span) / REFERENCE_SPAN)) * Math.max(1, 1.25 / aspect);
+    camera.position.set(x * k, y * k, z * k);
+  }, [aspect, camera, frame]);
   return null;
 }
 
@@ -112,7 +113,7 @@ export default function PieceStage({ model, href, label, className }: Props) {
           gl={{ alpha: true, antialias: true }}
           onPointerDown={() => setTouched(true)}
         >
-          <FitCamera span={frame.span} />
+          <FitCamera frame={frame} />
           <Suspense fallback={null}>
             <Lights />
             <Piece model={model} frame={frame} onOpen={() => router.push(href)} />
